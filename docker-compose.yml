@@ -1,40 +1,36 @@
-version: '3.8'
+version: "3.9"
 
 services:
   backend:
+    container_name: wasi-backend
     build:
       context: ../service
-      dockerfile: ../infraestructure/backend/Dockerfile
+      dockerfile: ../service/Dockerfile
+    restart: always
     ports:
       - "3000:3000"
     environment:
-      - NODE_ENV=development
-      - MONGODB_URI=mongodb://mongodb:27017/wasiqhatu
-    volumes:
-      - ../service:/app
-      - /app/node_modules
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongodb:27017/wasiqhatu
     depends_on:
       - mongodb
     networks:
       - app-network
-    restart: unless-stopped
 
   mongodb:
+    container_name: mongodb
     image: mongo:6.0
+    restart: always
+    volumes:
+      - mongo-data:/data/db
     ports:
       - "27017:27017"
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=admin
-      - MONGO_INITDB_ROOT_PASSWORD=password123
-    volumes:
-      - mongodb_data:/data/db
     networks:
       - app-network
-    restart: unless-stopped
-
-volumes:
-  mongodb_data:
 
 networks:
   app-network:
     driver: bridge
+
+volumes:
+  mongo-data:
