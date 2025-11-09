@@ -17,6 +17,22 @@ services:
     networks:
       - app-network
 
+  frontend:
+    container_name: wasi-frontend
+    build:
+      context: ../client
+      dockerfile: ../client/Dockerfile
+    restart: always
+    ports:
+      - "5173:3000"   # 5173 (local browser) -> 3000 (container app)
+    environment:
+      NODE_ENV: production
+      PUBLIC_API_URL: http://wasi-backend:3000   # Frontend talks to backend via container name
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
   mongodb:
     container_name: mongodb
     image: mongo:6.0
