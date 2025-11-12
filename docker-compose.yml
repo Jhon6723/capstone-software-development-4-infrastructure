@@ -25,9 +25,11 @@ services:
     restart: always
     ports:
       - "5173:3000"
+    env_file:
+    - ../client/.env
     environment:
       NODE_ENV: production
-      PUBLIC_API_URL: http://wasi-backend:3000
+      VITE_API_URL: http://wasi-backend:3000
     depends_on:
       - backend
     networks:
