@@ -15,7 +15,7 @@ services:
     depends_on:
       - mongodb
     networks:
-      - app-network
+      - back-end
 
   frontend:
     container_name: wasi-frontend
@@ -33,7 +33,7 @@ services:
     depends_on:
       - backend
     networks:
-      - app-network
+      - back-end
 
   mongodb:
     container_name: mongodb
@@ -44,10 +44,10 @@ services:
     ports:
       - "27017:27017"
     networks:
-      - app-network
+      - back-end
 
 networks:
-  app-network:
+  back-end:
     driver: bridge
 
 volumes:
