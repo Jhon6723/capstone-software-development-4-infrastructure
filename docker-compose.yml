@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  backend:
+    container_name: wasi-backend
+    build:
+      context: ../service
+      dockerfile: ../service/Dockerfile
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongodb:27017/wasiqhatu
+    depends_on:
+      - mongodb
+    networks:
+      - back-end
+
+  frontend:
+    container_name: wasi-frontend
+    build:
+      context: ../client
+      dockerfile: ../client/Dockerfile
+    restart: always
+    ports:
+      - "5173:3000"
+    env_file:
+    - ../client/.env
+    environment:
+      NODE_ENV: production
+      VITE_API_URL: http://localhost:3000
+      VITE_WS_URL: http://backend:3000
+    depends_on:
+      - backend
+    networks:
+      - back-end
+
+  mongodb:
+    container_name: mongodb
+    image: mongo:6.0
+    restart: always
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - back-end
+
+networks:
+  back-end:
+    driver: bridge
+
+volumes:
+  mongo-data:
